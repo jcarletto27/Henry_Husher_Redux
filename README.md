@@ -1,5 +1,5 @@
 # Henry_Husher_Redux
-An attempt to rebuild the Henry Husher supressor for rifles with a mag tube like the Henry H001
+An attempt to rebuild the [Henry Husher supressor](https://odysee.com/Henry-Husher:0) for rifles with a mag tube like the Henry H001, but with a threaded barrel
 
 
 ## Two-Piece Rounded Rectangular Rimfire Monocore (OpenSCAD)
