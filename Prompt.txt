@@ -1,0 +1,18 @@
+Write a complete, parametric OpenSCAD file for a two-piece rounded rectangular rimfire suppressor designed for support-free vertical FDM printing in PA6-CF. Include a `part` selector variable (`"assembly"`, `"sleeve"`, `"monocore"`, `"print_layout"`) so I can export the pieces individually via CLI.
+
+Outer Profile & Dimensions:
+- 30 mm (X) x 23 mm (Y) rounded rectangle with 4 mm corner radius and 180 mm total assembled length (Z).
+- 4 mm outer wall thickness.
+- Semicircular impression along the lower 30 mm (-Y) side: 13 mm diameter, centered 16 mm below the bore center (Y = -16 mm).
+
+Two-Piece Architecture (Stepped-Base Monocore + Outer Sleeve):
+- Monocore Base (Z = 0–20 mm): Full outer profile (so threads do not break through near the bottom groove) with a 20 mm deep, manifold 1/2-28 UNEF internal thread generated via polyhedron, undersized by -0.25 mm for chasing with a tap.
+- Retention Collar (Z = 20–30 mm): 10 mm tall collar on the monocore inset by 4.25 mm (4 mm wall + 0.25 mm fit clearance) with a 10 mm center bore.
+- Outer Sleeve (160 mm long): Slides over the monocore from the front and seats flush against the 20 mm stepped base.
+- Retention Hardware: Dual M3 through-holes (3.2 mm dia) at X = ±8.0 mm centered in the 10 mm collar. On the outer sleeve, add recessed M3 SHCS counterbores (6.0 mm dia x 3.1 mm deep) on the top (+Y) face and recessed M3 hex nut traps (5.7 mm across-flats x 2.6 mm deep) on the bottom (-Y) face.
+
+Monocore Internals:
+- Structural spine with 2 mm side rails and centered top/bottom cleaning windows.
+- 18 mm blast chamber above the retention collar.
+- 6 clipped 60-degree self-supporting cones (2.5 mm wall thickness, 7.4 mm center bore) with alternating 0°/180° semicircular clips (3.5 mm wide x 2.5 mm deep) at the apex.
+- Integrated 4 mm front cap with a 45-degree self-supporting internal roof taper and 7.4 mm center bore.
