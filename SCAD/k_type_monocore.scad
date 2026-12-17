@@ -8,9 +8,9 @@ $fn = 64;
 part = "print_layout";
 
 // --- Outer Dimensions ---
-width = 30;                 // Lower/upper flat side width (X)
-height = 23;                // Side height (Y)
-length = 180;               // Total assembled length (Z)
+width = 35;                 // Lower/upper flat side width (X)
+height = 30;                // Side height (Y)
+length = 150;               // Total assembled length (Z)
 corner_radius = 4;          // Outer corner rounding radius
 wall_thickness = 4;         // Outer sleeve wall thickness
 
@@ -22,8 +22,8 @@ thread_length = 20;         // Depth of full-profile threaded base
 thread_fn = 48;             // Angular resolution for thread mesh
 
 // --- Semicircular Impression ---
-groove_d = 13;              // Diameter of semicircular cutout
-groove_offset = 16;         // Distance from threaded hole center to groove center
+groove_d = 11;              // Diameter of semicircular cutout
+groove_offset = 14;         // Distance from threaded hole center to groove center
 
 // --- Monocore & Clipped 60-Degree Cone Parameters ---
 core_clearance = 0.25;      // Fit clearance between sleeve and monocore
@@ -43,6 +43,7 @@ clip_depth = 2.5;           // Depth of baffle clip notch into cone apex
 pin_d = 3.2;                // Through-hole diameter for M3 bolt
 pin_x_offset = 8.0;         // X offset (clears collar bore, bottom groove, and corner radii)
 pin_z_pos = thread_length + collar_length / 2;
+top_pin_z_pos = length - collar_length / 2;
 shcs_head_d = 6.0;          // M3 SHCS head counterbore diameter (5.5mm nominal + clearance)
 shcs_head_depth = 3.1;      // Counterbore depth on +Y face (3.0mm nominal head height)
 nut_af = 5.7;               // M3 hex nut across-flats width (5.5mm nominal + clearance)
@@ -194,8 +195,9 @@ module outer_sleeve() {
             linear_extrude(height = sleeve_len + 1)
                 inner_cavity_2d();
 
-        // Pin holes with M3 SHCS counterbores (+Y) and hex nut traps (-Y)
-        retention_pin_holes(z_pos = collar_length / 2, include_recesses = true);
+        // Bottom and top pin holes with M3 SHCS counterbores (+Y) and hex nut traps (-Y)
+        retention_pin_holes(z_pos = pin_z_pos - thread_length, include_recesses = true);
+        retention_pin_holes(z_pos = top_pin_z_pos - thread_length, include_recesses = true);
     }
 }
 
@@ -310,8 +312,9 @@ module monocore() {
         translate([0, 0, length - front_cap_thickness - cap_taper_h - 0.5])
             cylinder(d = bore_diameter, h = cap_taper_h + front_cap_thickness + 1);
 
-        // M3 retention through-holes in collar
+        // Bottom and top M3 retention through-holes
         retention_pin_holes(z_pos = pin_z_pos, include_recesses = false);
+        retention_pin_holes(z_pos = top_pin_z_pos, include_recesses = false);
     }
 }
 

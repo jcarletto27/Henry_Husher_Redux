@@ -19,8 +19,8 @@ thread_length = 20;         // Depth of threaded section at base
 thread_fn = 48;             // Angular resolution for thread mesh
 
 // --- Semicircular Impression ---
-groove_d = 13;              // Diameter of semicircular cutout
-groove_offset = 16;         // Distance from threaded hole center to groove center
+groove_d = 11;              // Diameter of semicircular cutout
+groove_offset = 14;         // Distance from threaded hole center to groove center
 
 // --- Internal Structure & Flow-Through K-Baffles ---
 front_cap_thickness = 4;    // Thickness of flat front cap above roof taper
